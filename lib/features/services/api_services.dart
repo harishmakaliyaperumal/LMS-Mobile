@@ -3,10 +3,10 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class ApiService {
-  final String baseUrl = 'https://lms-api.annularprojects.com:3001';
+  final String baseUrl = 'https://www.hrms.annulartech.net';
 
   Future<Map<String, dynamic>?> login(String email, String password) async {
-    final String loginUrl = 'https://lms-api.annularprojects.com:3001/api/auth/login';
+    final String loginUrl = '$baseUrl/api/auth/login';
     final response = await http.post(
       Uri.parse(loginUrl),
       headers: {"Content-Type": "application/json"},
@@ -24,7 +24,7 @@ class ApiService {
 
   // LEAVE MANAGEMENT
   Future<Map<String, dynamic>> fetchLeaveBalance(String userId) async {
-    final String leaveBalanceUrl = 'https://lms-api.annularprojects.com:3001/api/leave/leave-balance/$userId';
+    final String leaveBalanceUrl = '$baseUrl/api/leave/leave-balance/$userId';
     final response = await http.get(
       Uri.parse(leaveBalanceUrl),
       headers: {"Content-Type": "application/json"},
@@ -62,7 +62,7 @@ class ApiService {
       "leave_type": leaveType,
     };
 
-    final String leaveApplyUrl = 'https://lms-api.annularprojects.com:3001/api/leave/request-leave';
+    final String leaveApplyUrl = '$baseUrl/api/leave/request-leave';
 
     try {
       final response = await http.post(
@@ -108,7 +108,7 @@ class ApiService {
 
 
   Future<Map<String, dynamic>> getuserdetailsbyid(String userId) async {
-        final String getuserdetailsbyidUrl = 'https://lms-api.annularprojects.com:3001/api/auth/user/$userId';
+        final String getuserdetailsbyidUrl = '$baseUrl/api/auth/user/$userId';
         final response = await http.get(
           Uri.parse(getuserdetailsbyidUrl),
           headers: {"Content-Type": "application/json"},
@@ -123,7 +123,7 @@ class ApiService {
 
 
   Future<List<dynamic>> fetchOptionalLeaveData(String userId) async {
-    final String fetchOptionalLeaveDataUrl = 'https://lms-api.annularprojects.com:3001/api/holiday/optional_holiday';
+    final String fetchOptionalLeaveDataUrl = '$baseUrl/api/holiday/optional_holiday';
     final response = await http.get(
       Uri.parse(fetchOptionalLeaveDataUrl),
       headers: {"Content-Type": "application/json"},
@@ -142,7 +142,7 @@ class ApiService {
 
   Future<Map<String, dynamic>> leavehistroy(String userId) async {
     final String leavehistroyUrl =
-        'https://lms-api.annularprojects.com:3001/api/leave/leave-history/$userId';
+        '$baseUrl/api/leave/leave-history/$userId';
     final response = await http.get(
       Uri.parse(leavehistroyUrl),
       headers: {"Content-Type": "application/json"},
@@ -178,7 +178,7 @@ class ApiService {
     };
     print("Data to be sent: $data");
 
-    const String createtaskUrl = 'https://lms-api.annularprojects.com:3001/api/task/create_task';
+     String createtaskUrl = '$baseUrl/api/task/create_task';
 
     try {
       final response = await http.post(
@@ -210,7 +210,7 @@ class ApiService {
 
   Future<Map<String, dynamic>> getAllTaskById(String userId, String fromDate,
       String toDate) async {
-    final String getTaskByIdUrl = 'https://lms-api.annularprojects.com:3001/api/task/weekly/$userId?fromDate=$fromDate&toDate=$toDate';
+    final String getTaskByIdUrl = '$baseUrl/api/task/weekly/$userId?fromDate=$fromDate&toDate=$toDate';
 
     print("Fetching tasks from URL: $getTaskByIdUrl");
 
@@ -238,7 +238,7 @@ class ApiService {
       "userId": userId
     };
     print("Data to be sent: $data");
-    final String loginUrl = 'https://lms-api.annularprojects.com:3001/api/task/create_weekly_status';
+    final String loginUrl = '$baseUrl/api/task/create_weekly_status';
     final response = await http.post(
       Uri.parse(loginUrl),
       headers: {"Content-Type": "application/json"},
@@ -254,7 +254,7 @@ class ApiService {
 
 
   Future<List<Map<String, dynamic>>> fetchTaskHistory(String userId) async {
-    final String url = 'https://lms-api.annularprojects.com:3001/api/task/get_weekly_status_by_id/$userId';
+    final String url = '$baseUrl/api/task/get_weekly_status_by_id/$userId';
     final response = await http.get(
       Uri.parse(url),
       headers: {"Content-Type": "application/json"},
@@ -276,7 +276,7 @@ class ApiService {
 
   Future<List<Map<String, dynamic>>> getAllTasks() async {
     final String url =
-        'https://lms-api.annularprojects.com:3001/api/task/get_all_tasks';
+        '$baseUrl/api/task/get_all_tasks';
 
     try {
       final response = await http.get(
@@ -302,7 +302,7 @@ class ApiService {
 
 
   Future<void> updateTask(String taskId, String taskName, String taskTime, String taskDate, int userId,String status) async {
-    final String updateTaskUrl = 'https://lms-api.annularprojects.com:3001/api/task/update_task_by_id/$taskId';
+    final String updateTaskUrl = '$baseUrl/api/task/update_task_by_id/$taskId';
 
     final response = await http.put(
       Uri.parse(updateTaskUrl),
@@ -327,7 +327,7 @@ class ApiService {
 
 
   Future<void> deleteTask(String taskId) async {
-    final String deleteTaskUrl = 'https://lms-api.annularprojects.com:3001/api/task/delete_task/$taskId';
+    final String deleteTaskUrl = '$baseUrl/api/task/delete_task/$taskId';
 
     try {
       final response = await http.delete(
@@ -348,7 +348,7 @@ class ApiService {
   }
   Future<List<dynamic>> getAllLeaveRequests(String userId) async {
     final String getallleaverequestUrl =
-        'https://lms-api.annularprojects.com:3001/api/leave/get-all-leave-request';
+        '$baseUrl/api/leave/get-all-leave-request';
     final response = await http.get(
       Uri.parse(getallleaverequestUrl),
       headers: {"Content-Type": "application/json"},
@@ -360,8 +360,4 @@ class ApiService {
       throw Exception('Failed to fetch user data: ${response.body}');
     }
   }
-
-
-
-
-}
+ }
